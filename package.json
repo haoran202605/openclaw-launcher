@@ -1,0 +1,46 @@
+{
+  "name": "openclaw-launcher",
+  "version": "1.0.0",
+  "description": "OpenClaw Installer & Config Manager",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder --win --x64",
+    "build:dir": "electron-builder --win --x64 --dir"
+  },
+  "author": "OpenClaw",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^42.3.3",
+    "electron-builder": "^26.15.2"
+  },
+  "build": {
+    "appId": "com.openclaw.launcher",
+    "productName": "OpenClaw Launcher",
+    "copyright": "Copyright © 2025 OpenClaw",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "OpenClaw Launcher"
+    },
+    "files": [
+      "src/**/*"
+    ],
+    "extraMetadata": {
+      "main": "src/main.js"
+    }
+  }
+}
